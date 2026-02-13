@@ -8,15 +8,21 @@ let saveEl = document.getElementById("save-el");
 
 
 let count = 0;
+let saveHistory = localStorage.getItem("history");
+
+if(saveHistory){
+    saveEl.textContent = saveHistory;
+}
 
 function increment() {
     count = count + 1;
-    countEl.innerText = count;
+    countEl.textContent = count;
 }
 
 function save(){
     let countStr = count + ' - ';
-    saveEl.innerText += countStr;
-    countEl.innerText = 0;
+    saveEl.textContent += countStr;
+    countEl.textContent = 0;
+    localStorage.setItem("history",saveEl.textContent);
     count = 0;
 }
